@@ -1,0 +1,3 @@
+-- F3 Budgets (PLAN 5.3): per-budget settings (`plan:<budgetId>`) and fired alerts
+-- (`mark:<budgetId>:<periodStart>:<percent>`). Backup module `budgetSettings` (R1 ruling 25). Core `budgets` table unchanged.
+CREATE TABLE IF NOT EXISTS "budget_records" ("recordKey" TEXT NOT NULL, "json" TEXT NOT NULL, PRIMARY KEY("recordKey")) AS BudgetRecordRow;

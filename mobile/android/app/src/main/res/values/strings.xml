@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Orbit</string>
+    <string name="entry_expense">Add expense</string>
+    <string name="entry_income">Add income</string>
+    <string name="entry_transfer">Transfer</string>
+    <string name="entry_tile">Add entry</string>
+    <!-- Notification channels (OrbitChannel). No amounts or names in any notification text. -->
+    <string name="notify_capture">Payments to review</string>
+    <string name="notify_capture_about">Payments Orbit noticed that are waiting for you to save or skip.</string>
+    <string name="notify_budgets">Budget alerts</string>
+    <string name="notify_budgets_about">When a budget you chose to watch is close to or over its limit.</string>
+    <string name="notify_agent">Agent access</string>
+    <string name="notify_agent_about">When a connected agent reads or changes your Orbit data.</string>
+    <string name="capture_listener">Orbit payment capture</string>
+</resources>

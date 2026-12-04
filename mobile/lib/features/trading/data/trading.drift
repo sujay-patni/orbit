@@ -1,0 +1,2 @@
+-- F2 real intraday and derivative records; ledger entries are owned by whole fills.
+CREATE TABLE IF NOT EXISTS "trading_records" ("recordKey" TEXT NOT NULL, "json" TEXT NOT NULL, PRIMARY KEY("recordKey")) AS TradingRecordRow;

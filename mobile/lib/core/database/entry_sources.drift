@@ -1,0 +1,4 @@
+-- F10 slice A4 (saving contract item 4): where entries came from, so a capture, bill or agent request is saved once.
+-- One row per (kind, externalId). txIds is a JSON list of entry ids (in the ledger or the recycle bin); an empty list
+-- means "seen, entries gone". In backups as module `entry_sources`. Version 14 table (R1 ruling 22).
+CREATE TABLE IF NOT EXISTS "entry_sources" ("kind" TEXT NOT NULL, "externalId" TEXT NOT NULL, "revision" INTEGER NOT NULL, "txIds" TEXT NOT NULL, "updatedAt" INTEGER NOT NULL, PRIMARY KEY("kind", "externalId")) AS EntrySourceRow;

@@ -1,0 +1,2 @@
+-- F2 paper portfolios (PLAN §6.1): virtual money only, never referenced by the ledger.
+CREATE TABLE IF NOT EXISTS "paper_records" ("recordKey" TEXT NOT NULL, "json" TEXT NOT NULL, PRIMARY KEY("recordKey")) AS PaperRecordRow;

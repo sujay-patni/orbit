@@ -1,0 +1,119 @@
+name: Mobile CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'release/**'
+  workflow_dispatch:
+    inputs:
+      update_goldens:
+        description: 'Regenerate image goldens and upload them as an artifact for review'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with:
+          channel: stable
+          flutter-version: '3.47.9'
+          cache: true
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Check formatting
+        run: find lib test -type f -name '*.dart' ! -name '*.g.dart' -print0 | xargs -0 dart format --output=none --set-exit-if-changed
+      - name: Verify generated sources
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          git diff --exit-code
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+      - name: Test
+        env:
+          TZ: Asia/Kolkata
+        run: flutter test --coverage
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mobile-coverage
+          path: mobile/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 7
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+  # Image goldens are generated and compared only here, on Linux,
+  # with the bundled Roboto test font. The main job reports them as skipped (mobile/dart_test.yaml).
+  goldens:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with:
+          channel: stable
+          flutter-version: '3.47.9'
+          cache: true
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Decide golden mode
+        id: mode
+        env:
+          UPDATE: ${{ github.event_name == 'workflow_dispatch' && inputs.update_goldens }}
+        run: |
+          if [ "$UPDATE" = "true" ] || ! ls test/goldens/design_system/*.png >/dev/null 2>&1; then
+            echo "update=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Generating image goldens; review the uploaded artifact and commit it through R1."
+          else
+            echo "update=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Image goldens
+        env:
+          TZ: Asia/Kolkata
+          UPDATE: ${{ steps.mode.outputs.update }}
+        run: |
+          if [ "$UPDATE" = "true" ]; then
+            flutter test --tags golden --run-skipped --update-goldens
+          else
+            flutter test --tags golden --run-skipped
+          fi
+      - name: Upload generated goldens
+        if: steps.mode.outputs.update == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: image-goldens
+          path: mobile/test/goldens/design_system/*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload golden failures
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: image-golden-failures
+          path: mobile/test/goldens/**/failures/
+          if-no-files-found: ignore
+          retention-days: 7

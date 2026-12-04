@@ -1,0 +1,19 @@
+# F8 PLAN §5.1 allow-list. 'INR' may appear only where it is a fact about India or the fresh-install seed;
+# every other currency comes from the person's base currency. Counts may only go down.
+# Seed row and its named fallback (§5.1e/b).
+lib/core/database/orbit_database.dart	1
+lib/core/utils/seed_currency.dart	1
+# Indian market rules: investments and trading (§5.1c).
+lib/core/utils/india_market.dart	1
+# Facts about the rupee: lakh grouping, symbol table, the currency list setup offers.
+lib/core/utils/currency_grouping.dart	1
+lib/features/onboarding/domain/setup_presets.dart	2
+# Indian bank-message parsing yields INR (§5.1d, F7).
+lib/features/capture/data/capture_prefill.dart	1
+lib/features/capture/data/parse/capture_parser.dart	2
+lib/features/capture/domain/capture_model.dart	2
+lib/features/capture/domain/parse/message_grammar.dart	2
+# F1 formatter migration removes the remaining defaults here (§5.1a); the money.dart symbol entry stays.
+lib/core/design_system/charts.dart	2
+lib/core/design_system/components.dart	2
+lib/shared/ledger/domain/money.dart	4

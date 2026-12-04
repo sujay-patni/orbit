@@ -1,0 +1,29 @@
+-- Legacy Orbit v13 schema. The upgrade tests use test/fixtures/legacy-schema-v13.sql.
+-- Use a numbered migration for schema changes so existing databases upgrade in place.
+
+CREATE TABLE IF NOT EXISTS "groups" ("id" TEXT NOT NULL, "name" TEXT NOT NULL, "kind" TEXT NOT NULL, "sortOrder" INTEGER NOT NULL, PRIMARY KEY("id")) AS GroupRow;
+CREATE TABLE IF NOT EXISTS "accounts" ("id" TEXT NOT NULL, "name" TEXT NOT NULL, "groupId" TEXT NOT NULL, "currency" TEXT NOT NULL, "hidden" INTEGER NOT NULL, "sortOrder" INTEGER NOT NULL, "note" TEXT, "statementDay" INTEGER, "paymentDay" INTEGER, "payFromAccountId" TEXT, "transferAsExpense" INTEGER NOT NULL, "deleted" INTEGER NOT NULL, "includeInTotals" INTEGER NOT NULL DEFAULT 1, PRIMARY KEY("id")) AS AccountRow;
+CREATE INDEX IF NOT EXISTS "index_accounts_groupId" ON "accounts" ("groupId");
+CREATE TABLE IF NOT EXISTS "categories" ("id" TEXT NOT NULL, "name" TEXT NOT NULL, "type" TEXT NOT NULL, "parentId" TEXT, "sortOrder" INTEGER NOT NULL, "archived" INTEGER NOT NULL, PRIMARY KEY("id")) AS CategoryRow;
+CREATE INDEX IF NOT EXISTS "index_categories_parentId" ON "categories" ("parentId");
+CREATE TABLE IF NOT EXISTS "txs" ("id" TEXT NOT NULL, "type" TEXT NOT NULL, "date" INTEGER NOT NULL, "accountId" TEXT NOT NULL, "toAccountId" TEXT, "amount" INTEGER NOT NULL, "toAmount" INTEGER, "categoryId" TEXT, "note" TEXT NOT NULL, "description" TEXT NOT NULL, "currency" TEXT, "originalAmount" REAL, "recurringId" TEXT, "createdAt" INTEGER NOT NULL, "updatedAt" INTEGER NOT NULL, "tags" TEXT NOT NULL, "splitId" TEXT, "splitPart" INTEGER, "splitTotal" INTEGER, "feeId" TEXT, PRIMARY KEY("id")) AS TxRow;
+CREATE INDEX IF NOT EXISTS "index_txs_date" ON "txs" ("date");
+CREATE INDEX IF NOT EXISTS "index_txs_accountId" ON "txs" ("accountId");
+CREATE INDEX IF NOT EXISTS "index_txs_toAccountId" ON "txs" ("toAccountId");
+CREATE INDEX IF NOT EXISTS "index_txs_categoryId" ON "txs" ("categoryId");
+CREATE INDEX IF NOT EXISTS "index_txs_splitId" ON "txs" ("splitId");
+CREATE TABLE IF NOT EXISTS "recurring" ("id" TEXT NOT NULL, "type" TEXT NOT NULL, "accountId" TEXT NOT NULL, "toAccountId" TEXT, "amount" INTEGER NOT NULL, "categoryId" TEXT, "note" TEXT NOT NULL, "frequency" TEXT NOT NULL, "nextDate" INTEGER NOT NULL, "endDate" INTEGER, "active" INTEGER NOT NULL, "currency" TEXT, "description" TEXT NOT NULL, "tags" TEXT NOT NULL DEFAULT '', PRIMARY KEY("id")) AS RecurringRow;
+CREATE TABLE IF NOT EXISTS "currencies" ("code" TEXT NOT NULL, "name" TEXT NOT NULL, "symbol" TEXT NOT NULL, "rate" REAL NOT NULL, "main" INTEGER NOT NULL, PRIMARY KEY("code")) AS CurrencyRow;
+CREATE TABLE IF NOT EXISTS "bookmarks" ("id" TEXT NOT NULL, "type" TEXT NOT NULL, "accountId" TEXT, "toAccountId" TEXT, "amount" INTEGER, "categoryId" TEXT, "note" TEXT NOT NULL, "description" TEXT NOT NULL, "sortOrder" INTEGER NOT NULL, PRIMARY KEY("id")) AS BookmarkRow;
+CREATE TABLE IF NOT EXISTS "budgets" ("id" TEXT NOT NULL, "categoryId" TEXT, "amount" INTEGER NOT NULL, "sortOrder" INTEGER NOT NULL, "periods" TEXT NOT NULL DEFAULT '', PRIMARY KEY("id")) AS BudgetRow;
+CREATE TABLE IF NOT EXISTS "tags" ("id" TEXT NOT NULL, "name" TEXT NOT NULL, "sortOrder" INTEGER NOT NULL, PRIMARY KEY("id")) AS TagRow;
+CREATE TABLE IF NOT EXISTS "memos" ("id" TEXT NOT NULL, "date" INTEGER NOT NULL, "title" TEXT NOT NULL, "text" TEXT NOT NULL, "color" INTEGER NOT NULL, "pinned" INTEGER NOT NULL, PRIMARY KEY("id")) AS MemoRow;
+CREATE TABLE IF NOT EXISTS "trash" ("id" TEXT NOT NULL, "json" TEXT NOT NULL, "deletedAt" INTEGER NOT NULL, PRIMARY KEY("id")) AS TrashRow;
+CREATE TABLE IF NOT EXISTS "restore_receipt" ("id" INTEGER NOT NULL, "operationId" TEXT NOT NULL, "candidateFingerprint" TEXT NOT NULL, PRIMARY KEY("id")) AS RestoreReceiptRow;
+CREATE TABLE IF NOT EXISTS "saved_searches" ("id" TEXT NOT NULL, "name" TEXT NOT NULL, "queryJson" TEXT NOT NULL, "createdAt" INTEGER NOT NULL, "updatedAt" INTEGER NOT NULL, PRIMARY KEY("id")) AS SavedSearchRow;
+CREATE TABLE IF NOT EXISTS "goals" ("id" TEXT NOT NULL, "name" TEXT NOT NULL, "kind" TEXT NOT NULL, "currency" TEXT NOT NULL, "targetMinor" INTEGER NOT NULL, "dueDate" TEXT, "nextContributionDate" TEXT NOT NULL, "archived" INTEGER NOT NULL, "cycle" INTEGER NOT NULL, "revision" INTEGER NOT NULL, "createdAt" INTEGER NOT NULL, "updatedAt" INTEGER NOT NULL, PRIMARY KEY("id")) AS GoalRow;
+CREATE TABLE IF NOT EXISTS "goal_allocations" ("goalId" TEXT NOT NULL, "accountId" TEXT NOT NULL, "amountMinor" INTEGER NOT NULL, PRIMARY KEY("goalId", "accountId")) AS GoalAllocationRow;
+CREATE TABLE IF NOT EXISTS "goal_events" ("id" TEXT NOT NULL, "goalId" TEXT NOT NULL, "accountId" TEXT, "cycle" INTEGER NOT NULL, "kind" TEXT NOT NULL, "deltaMinor" INTEGER NOT NULL, "timestamp" INTEGER NOT NULL, "snapshotJson" TEXT NOT NULL, PRIMARY KEY("id")) AS GoalEventRow;
+CREATE TABLE IF NOT EXISTS "categorisation_rules" ("id" TEXT NOT NULL, "ruleJson" TEXT NOT NULL, PRIMARY KEY("id")) AS CategorisationRuleRow;
+CREATE TABLE IF NOT EXISTS "shared_records" ("recordKey" TEXT NOT NULL, "json" TEXT NOT NULL, PRIMARY KEY("recordKey")) AS SharedRecordRow;
+CREATE TABLE IF NOT EXISTS "investment_records" ("recordKey" TEXT NOT NULL, "json" TEXT NOT NULL, PRIMARY KEY("recordKey")) AS InvestmentRecordRow;

@@ -1,0 +1,10 @@
+-- Automatic capture (F1, 0.5). Created by the release's single 13 -> 14 step (R0 DESIGN section 2);
+-- every statement is idempotent. Roles (R0b table-roles list): capture_events and capture_items are kept on
+-- the device and left untouched by a restore (R1 ruling 2); capture_records is backup module `capture`.
+CREATE TABLE IF NOT EXISTS "capture_events" ("id" TEXT NOT NULL, "sourceKind" TEXT NOT NULL, "sourceApp" TEXT NOT NULL, "sender" TEXT, "deliveryKey" TEXT NOT NULL, "receivedAt" INTEGER NOT NULL, "title" TEXT, "body" TEXT, "bodyHash" TEXT NOT NULL, "parseStatus" TEXT NOT NULL, "parseJson" TEXT, "itemId" TEXT, PRIMARY KEY("id")) AS CaptureEventRow;
+CREATE UNIQUE INDEX IF NOT EXISTS "index_capture_events_delivery" ON "capture_events" ("sourceKind", "deliveryKey", "bodyHash");
+CREATE INDEX IF NOT EXISTS "index_capture_events_itemId" ON "capture_events" ("itemId");
+CREATE TABLE IF NOT EXISTS "capture_items" ("id" TEXT NOT NULL, "paymentKey" TEXT NOT NULL, "state" TEXT NOT NULL, "proposalJson" TEXT NOT NULL, "matchJson" TEXT NOT NULL, "occurredAt" INTEGER NOT NULL, "createdAt" INTEGER NOT NULL, "updatedAt" INTEGER NOT NULL, "revision" INTEGER NOT NULL, PRIMARY KEY("id")) AS CaptureItemRow;
+CREATE UNIQUE INDEX IF NOT EXISTS "index_capture_items_paymentKey" ON "capture_items" ("paymentKey");
+CREATE INDEX IF NOT EXISTS "index_capture_items_state" ON "capture_items" ("state");
+CREATE TABLE IF NOT EXISTS "capture_records" ("recordKey" TEXT NOT NULL, "json" TEXT NOT NULL, PRIMARY KEY("recordKey")) AS CaptureRecordRow;

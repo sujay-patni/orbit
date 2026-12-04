@@ -1,0 +1,822 @@
+{
+  "drafts": [
+    {
+      "instrumentId": "x",
+      "side": "BUY",
+      "day": "2026-01-05",
+      "quantity": "10",
+      "price": "100.5",
+      "amountPaise": null,
+      "charges": {
+        "mode": "amount",
+        "paise": 1525
+      },
+      "brokerPnlPaise": null,
+      "cashAccountId": null,
+      "note": ""
+    },
+    {
+      "instrumentId": "u",
+      "side": "BUY",
+      "day": "2026-01-06",
+      "quantity": "12.345",
+      "price": "45.6789",
+      "amountPaise": null,
+      "charges": {
+        "mode": "amount",
+        "paise": 0
+      },
+      "brokerPnlPaise": null,
+      "cashAccountId": null,
+      "note": ""
+    },
+    {
+      "instrumentId": "f",
+      "side": "BUY",
+      "day": "2026-01-07",
+      "quantity": null,
+      "price": null,
+      "amountPaise": 500000,
+      "charges": {
+        "mode": "amount",
+        "paise": 0
+      },
+      "brokerPnlPaise": null,
+      "cashAccountId": null,
+      "note": ""
+    },
+    {
+      "instrumentId": "pf",
+      "side": "BUY",
+      "day": "2026-01-08",
+      "quantity": null,
+      "price": null,
+      "amountPaise": 150000,
+      "charges": {
+        "mode": "amount",
+        "paise": 0
+      },
+      "brokerPnlPaise": null,
+      "cashAccountId": null,
+      "note": "January"
+    },
+    {
+      "instrumentId": "x",
+      "side": "BUY",
+      "day": "2026-01-10",
+      "quantity": "5",
+      "price": "120",
+      "amountPaise": null,
+      "charges": {
+        "mode": "actual",
+        "paise": 60540
+      },
+      "brokerPnlPaise": null,
+      "cashAccountId": null,
+      "note": ""
+    },
+    {
+      "instrumentId": "x",
+      "side": "SELL",
+      "day": "2026-02-01",
+      "quantity": "12",
+      "price": "130.75",
+      "amountPaise": null,
+      "charges": {
+        "mode": "amount",
+        "paise": 2000
+      },
+      "brokerPnlPaise": null,
+      "cashAccountId": null,
+      "note": ""
+    },
+    {
+      "instrumentId": "u",
+      "side": "SELL",
+      "day": "2026-02-02",
+      "quantity": "5.5",
+      "price": "50",
+      "amountPaise": null,
+      "charges": {
+        "mode": "actual",
+        "paise": 27000
+      },
+      "brokerPnlPaise": null,
+      "cashAccountId": null,
+      "note": ""
+    },
+    {
+      "instrumentId": "f",
+      "side": "SELL",
+      "day": "2026-02-03",
+      "quantity": null,
+      "price": null,
+      "amountPaise": 200000,
+      "charges": {
+        "mode": "amount",
+        "paise": 0
+      },
+      "brokerPnlPaise": -15050,
+      "cashAccountId": null,
+      "note": ""
+    },
+    {
+      "instrumentId": "x",
+      "side": "SELL",
+      "day": "2026-03-01",
+      "quantity": "3",
+      "price": "90",
+      "amountPaise": null,
+      "charges": {
+        "mode": "amount",
+        "paise": 500
+      },
+      "brokerPnlPaise": null,
+      "cashAccountId": null,
+      "note": "Loss"
+    },
+    {
+      "instrumentId": "x",
+      "side": "BUY",
+      "day": "2026-03-02",
+      "quantity": "2",
+      "price": "80",
+      "amountPaise": null,
+      "charges": {
+        "mode": "amount",
+        "paise": 0
+      },
+      "brokerPnlPaise": null,
+      "cashAccountId": "bank",
+      "note": ""
+    },
+    {
+      "instrumentId": "f",
+      "side": "SELL",
+      "day": "2026-03-03",
+      "quantity": null,
+      "price": null,
+      "amountPaise": 100000,
+      "charges": {
+        "mode": "amount",
+        "paise": 1000
+      },
+      "brokerPnlPaise": 7500,
+      "cashAccountId": null,
+      "note": ""
+    }
+  ],
+  "trades": [
+    {
+      "id": "id0",
+      "instrumentId": "x",
+      "side": "BUY",
+      "day": "2026-01-05",
+      "seq": 0,
+      "quantity": "10",
+      "price": "100.5",
+      "grossPaise": 100500,
+      "chargesPaise": 1525,
+      "brokerPnlPaise": null,
+      "cashAccountId": "wallet",
+      "legs": [
+        {
+          "role": "purchase",
+          "txId": "id1",
+          "allocatedPaise": null
+        },
+        {
+          "role": "buyCharges",
+          "txId": "id2",
+          "allocatedPaise": null
+        }
+      ]
+    },
+    {
+      "id": "id3",
+      "instrumentId": "u",
+      "side": "BUY",
+      "day": "2026-01-06",
+      "seq": 0,
+      "quantity": "12.345",
+      "price": "45.6789",
+      "grossPaise": 56391,
+      "chargesPaise": 0,
+      "brokerPnlPaise": null,
+      "cashAccountId": "wallet",
+      "legs": [
+        {
+          "role": "purchase",
+          "txId": "id4",
+          "allocatedPaise": null
+        }
+      ]
+    },
+    {
+      "id": "id5",
+      "instrumentId": "f",
+      "side": "BUY",
+      "day": "2026-01-07",
+      "seq": 0,
+      "quantity": null,
+      "price": null,
+      "grossPaise": 500000,
+      "chargesPaise": 0,
+      "brokerPnlPaise": null,
+      "cashAccountId": "wallet",
+      "legs": [
+        {
+          "role": "purchase",
+          "txId": "id6",
+          "allocatedPaise": null
+        }
+      ]
+    },
+    {
+      "id": "id7",
+      "instrumentId": "pf",
+      "side": "BUY",
+      "day": "2026-01-08",
+      "seq": 0,
+      "quantity": null,
+      "price": null,
+      "grossPaise": 150000,
+      "chargesPaise": 0,
+      "brokerPnlPaise": null,
+      "cashAccountId": "wallet",
+      "legs": [
+        {
+          "role": "purchase",
+          "txId": "id8",
+          "allocatedPaise": null
+        }
+      ]
+    },
+    {
+      "id": "id9",
+      "instrumentId": "x",
+      "side": "BUY",
+      "day": "2026-01-10",
+      "seq": 0,
+      "quantity": "5",
+      "price": "120",
+      "grossPaise": 60000,
+      "chargesPaise": 540,
+      "brokerPnlPaise": null,
+      "cashAccountId": "wallet",
+      "legs": [
+        {
+          "role": "purchase",
+          "txId": "id10",
+          "allocatedPaise": null
+        },
+        {
+          "role": "buyCharges",
+          "txId": "id11",
+          "allocatedPaise": null
+        }
+      ]
+    },
+    {
+      "id": "id12",
+      "instrumentId": "x",
+      "side": "SELL",
+      "day": "2026-02-01",
+      "seq": 0,
+      "quantity": "12",
+      "price": "130.75",
+      "grossPaise": 156900,
+      "chargesPaise": 2000,
+      "brokerPnlPaise": null,
+      "cashAccountId": "wallet",
+      "legs": [
+        {
+          "role": "sale",
+          "txId": "id13",
+          "allocatedPaise": null
+        },
+        {
+          "role": "realisedGain",
+          "txId": "id14",
+          "allocatedPaise": null
+        },
+        {
+          "role": "sellCharges",
+          "txId": "id15",
+          "allocatedPaise": null
+        }
+      ]
+    },
+    {
+      "id": "id16",
+      "instrumentId": "u",
+      "side": "SELL",
+      "day": "2026-02-02",
+      "seq": 0,
+      "quantity": "5.5",
+      "price": "50",
+      "grossPaise": 27500,
+      "chargesPaise": 500,
+      "brokerPnlPaise": null,
+      "cashAccountId": "wallet",
+      "legs": [
+        {
+          "role": "sale",
+          "txId": "id17",
+          "allocatedPaise": null
+        },
+        {
+          "role": "realisedGain",
+          "txId": "id18",
+          "allocatedPaise": null
+        },
+        {
+          "role": "sellCharges",
+          "txId": "id19",
+          "allocatedPaise": null
+        }
+      ]
+    },
+    {
+      "id": "id20",
+      "instrumentId": "f",
+      "side": "SELL",
+      "day": "2026-02-03",
+      "seq": 0,
+      "quantity": null,
+      "price": null,
+      "grossPaise": 200000,
+      "chargesPaise": 0,
+      "brokerPnlPaise": -15050,
+      "cashAccountId": "wallet",
+      "legs": [
+        {
+          "role": "sale",
+          "txId": "id21",
+          "allocatedPaise": null
+        },
+        {
+          "role": "realisedLoss",
+          "txId": "id22",
+          "allocatedPaise": null
+        }
+      ]
+    },
+    {
+      "id": "id23",
+      "instrumentId": "x",
+      "side": "SELL",
+      "day": "2026-03-01",
+      "seq": 0,
+      "quantity": "3",
+      "price": "90",
+      "grossPaise": 27000,
+      "chargesPaise": 500,
+      "brokerPnlPaise": null,
+      "cashAccountId": "wallet",
+      "legs": [
+        {
+          "role": "sale",
+          "txId": "id24",
+          "allocatedPaise": null
+        },
+        {
+          "role": "realisedLoss",
+          "txId": "id25",
+          "allocatedPaise": null
+        },
+        {
+          "role": "sellCharges",
+          "txId": "id26",
+          "allocatedPaise": null
+        }
+      ]
+    },
+    {
+      "id": "id27",
+      "instrumentId": "x",
+      "side": "BUY",
+      "day": "2026-03-02",
+      "seq": 0,
+      "quantity": "2",
+      "price": "80",
+      "grossPaise": 16000,
+      "chargesPaise": 0,
+      "brokerPnlPaise": null,
+      "cashAccountId": "bank",
+      "legs": [
+        {
+          "role": "purchase",
+          "txId": "id28",
+          "allocatedPaise": null
+        }
+      ]
+    },
+    {
+      "id": "id29",
+      "instrumentId": "f",
+      "side": "SELL",
+      "day": "2026-03-03",
+      "seq": 0,
+      "quantity": null,
+      "price": null,
+      "grossPaise": 100000,
+      "chargesPaise": 1000,
+      "brokerPnlPaise": 7500,
+      "cashAccountId": "wallet",
+      "legs": [
+        {
+          "role": "sale",
+          "txId": "id30",
+          "allocatedPaise": null
+        },
+        {
+          "role": "realisedGain",
+          "txId": "id31",
+          "allocatedPaise": null
+        },
+        {
+          "role": "sellCharges",
+          "txId": "id32",
+          "allocatedPaise": null
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "id1",
+      "type": "transfer",
+      "date": "2026-01-05",
+      "accountId": "wallet",
+      "toAccountId": "stocks",
+      "amount": 100500,
+      "note": "Example | 10",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id2",
+      "type": "expense",
+      "date": "2026-01-05",
+      "accountId": "wallet",
+      "amount": 1525,
+      "categoryId": "fees",
+      "note": "Example | 10",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id4",
+      "type": "transfer",
+      "date": "2026-01-06",
+      "accountId": "wallet",
+      "toAccountId": "mf",
+      "amount": 56391,
+      "note": "Unit fund | 12.345",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id6",
+      "type": "transfer",
+      "date": "2026-01-07",
+      "accountId": "wallet",
+      "toAccountId": "mf",
+      "amount": 500000,
+      "note": "Amount fund",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id8",
+      "type": "transfer",
+      "date": "2026-01-08",
+      "accountId": "wallet",
+      "toAccountId": "other",
+      "amount": 150000,
+      "note": "January",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id10",
+      "type": "transfer",
+      "date": "2026-01-10",
+      "accountId": "wallet",
+      "toAccountId": "stocks",
+      "amount": 60000,
+      "note": "Example | 5",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id11",
+      "type": "expense",
+      "date": "2026-01-10",
+      "accountId": "wallet",
+      "amount": 540,
+      "categoryId": "fees",
+      "note": "Example | 5",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id13",
+      "type": "transfer",
+      "date": "2026-02-01",
+      "accountId": "stocks",
+      "toAccountId": "wallet",
+      "amount": 156900,
+      "note": "Example | 12",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id14",
+      "type": "income",
+      "date": "2026-02-01",
+      "accountId": "stocks",
+      "amount": 32400,
+      "categoryId": "gain",
+      "note": "Example | 12",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id15",
+      "type": "expense",
+      "date": "2026-02-01",
+      "accountId": "wallet",
+      "amount": 2000,
+      "categoryId": "fees",
+      "note": "Example | 12",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id17",
+      "type": "transfer",
+      "date": "2026-02-02",
+      "accountId": "mf",
+      "toAccountId": "wallet",
+      "amount": 27500,
+      "note": "Unit fund | 5.5",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id18",
+      "type": "income",
+      "date": "2026-02-02",
+      "accountId": "mf",
+      "amount": 2376,
+      "categoryId": "gain",
+      "note": "Unit fund | 5.5",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id19",
+      "type": "expense",
+      "date": "2026-02-02",
+      "accountId": "wallet",
+      "amount": 500,
+      "categoryId": "fees",
+      "note": "Unit fund | 5.5",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id21",
+      "type": "transfer",
+      "date": "2026-02-03",
+      "accountId": "mf",
+      "toAccountId": "wallet",
+      "amount": 200000,
+      "note": "Amount fund",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id22",
+      "type": "expense",
+      "date": "2026-02-03",
+      "accountId": "mf",
+      "amount": 15050,
+      "categoryId": "loss",
+      "note": "Amount fund",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id24",
+      "type": "transfer",
+      "date": "2026-03-01",
+      "accountId": "stocks",
+      "toAccountId": "wallet",
+      "amount": 27000,
+      "note": "Loss",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id25",
+      "type": "expense",
+      "date": "2026-03-01",
+      "accountId": "stocks",
+      "amount": 9000,
+      "categoryId": "loss",
+      "note": "Loss",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id26",
+      "type": "expense",
+      "date": "2026-03-01",
+      "accountId": "wallet",
+      "amount": 500,
+      "categoryId": "fees",
+      "note": "Loss",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id28",
+      "type": "transfer",
+      "date": "2026-03-02",
+      "accountId": "bank",
+      "toAccountId": "stocks",
+      "amount": 16000,
+      "note": "Example | 2",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id30",
+      "type": "transfer",
+      "date": "2026-03-03",
+      "accountId": "mf",
+      "toAccountId": "wallet",
+      "amount": 100000,
+      "note": "Amount fund",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id31",
+      "type": "income",
+      "date": "2026-03-03",
+      "accountId": "mf",
+      "amount": 7500,
+      "categoryId": "gain",
+      "note": "Amount fund",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    },
+    {
+      "id": "id32",
+      "type": "expense",
+      "date": "2026-03-03",
+      "accountId": "wallet",
+      "amount": 1000,
+      "categoryId": "fees",
+      "note": "Amount fund",
+      "description": "",
+      "createdAt": 0,
+      "updatedAt": 0,
+      "tags": ""
+    }
+  ],
+  "holdings": [
+    {
+      "instrumentId": "x",
+      "quantity": "2",
+      "costPaise": 16000,
+      "chargesPaise": 0,
+      "realisedPaise": 23400,
+      "open": true,
+      "problem": null,
+      "lots": [
+        {
+          "buyTradeId": "id27",
+          "day": "2026-03-02",
+          "seq": 0,
+          "quantity": "2",
+          "costPaise": 16000,
+          "chargesPaise": 0
+        }
+      ],
+      "sold": {
+        "soldQuantity": "15",
+        "soldPaise": 183900,
+        "soldCostPaise": 160500,
+        "realisedPaise": 23400
+      }
+    },
+    {
+      "instrumentId": "u",
+      "quantity": "6.845",
+      "costPaise": 31267,
+      "chargesPaise": 0,
+      "realisedPaise": 2376,
+      "open": true,
+      "problem": null,
+      "lots": [
+        {
+          "buyTradeId": "id3",
+          "day": "2026-01-06",
+          "seq": 0,
+          "quantity": "6.845",
+          "costPaise": 31267,
+          "chargesPaise": 0
+        }
+      ],
+      "sold": {
+        "soldQuantity": "5.5",
+        "soldPaise": 27500,
+        "soldCostPaise": 25124,
+        "realisedPaise": 2376
+      }
+    },
+    {
+      "instrumentId": "f",
+      "quantity": null,
+      "costPaise": 192450,
+      "chargesPaise": 0,
+      "realisedPaise": -7550,
+      "open": true,
+      "problem": null,
+      "lots": [],
+      "sold": {
+        "soldQuantity": null,
+        "soldPaise": 300000,
+        "soldCostPaise": 307550,
+        "realisedPaise": -7550
+      }
+    },
+    {
+      "instrumentId": "pf",
+      "quantity": null,
+      "costPaise": 150000,
+      "chargesPaise": 0,
+      "realisedPaise": 0,
+      "open": true,
+      "problem": null,
+      "lots": [],
+      "sold": {
+        "soldQuantity": null,
+        "soldPaise": 0,
+        "soldCostPaise": 0,
+        "realisedPaise": 0
+      }
+    }
+  ],
+  "summary": {
+    "investedPaise": 389717,
+    "count": 4
+  }
+}

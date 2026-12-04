@@ -1,0 +1,5 @@
+-- F6 goal-linked spending (Orbit 0.5). New tables only; goals / goal_allocations / goal_events keep their 0.4.1 layout.
+CREATE TABLE IF NOT EXISTS "goal_links" ("id" TEXT NOT NULL, "goalId" TEXT NOT NULL, "cycle" INTEGER NOT NULL, "txId" TEXT NOT NULL, "amountMinor" INTEGER NOT NULL, "role" TEXT NOT NULL, "sourcesJson" TEXT NOT NULL, "holdAccountId" TEXT, "holdMinor" INTEGER NOT NULL, "rereservedMinor" INTEGER NOT NULL, "createdAt" INTEGER NOT NULL, "updatedAt" INTEGER NOT NULL, "revision" INTEGER NOT NULL, PRIMARY KEY("id")) AS GoalLinkRow;
+CREATE INDEX IF NOT EXISTS "index_goal_links_txId" ON "goal_links" ("txId");
+CREATE INDEX IF NOT EXISTS "index_goal_links_goalId" ON "goal_links" ("goalId");
+CREATE TABLE IF NOT EXISTS "goal_options" ("goalId" TEXT NOT NULL, "json" TEXT NOT NULL, PRIMARY KEY("goalId")) AS GoalOptionsRow;

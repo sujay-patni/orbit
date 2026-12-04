@@ -1,0 +1,5 @@
+# Image goldens are generated and compared only on the CI Linux runner (F1 D10, R1 ruling 19 Nov 2026).
+# CI runs them with `flutter test --tags golden --run-skipped`; elsewhere they are reported as skipped.
+tags:
+  golden:
+    skip: "Image goldens run on CI Linux only (D10)."

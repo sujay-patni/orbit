@@ -1,0 +1,35 @@
+-- F11 agent integration. Own tables only (0.5 ruling 22, option b): CREATE ... IF NOT EXISTS, no migration code.
+-- agent_history: one row per change an agent made, written in the same transaction as the change.
+-- Portable module `agent_history`. The row body is strict JSON (AgentHistoryCodec); createdAt is copied out for ordering.
+CREATE TABLE IF NOT EXISTS "agent_history" ("id" TEXT NOT NULL, "createdAt" INTEGER NOT NULL, "json" TEXT NOT NULL, PRIMARY KEY("id")) AS AgentHistoryRow;
+CREATE INDEX IF NOT EXISTS "index_agent_history_createdAt" ON "agent_history" ("createdAt");
+-- agent_connections: one row per paired agent. Device-only (TableRole.deviceOnly): never in a backup, emptied by
+-- every restore, so a restored phone grants no agent access. Only a SHA-256 hash of the key is stored.
+-- scopes: JSON list of AgentScope names; hiddenAccountIds: JSON list of account ids. Times in epoch milliseconds.
+CREATE TABLE IF NOT EXISTS "agent_connections" ("id" TEXT NOT NULL, "name" TEXT NOT NULL, "scopes" TEXT NOT NULL, "hiddenAccountIds" TEXT NOT NULL, "hideNotes" INTEGER NOT NULL, "askOnPhone" INTEGER NOT NULL, "keyHash" TEXT NOT NULL, "createdAt" INTEGER NOT NULL, "lastUsedAt" INTEGER, "revokedAt" INTEGER, PRIMARY KEY("id")) AS AgentConnectionRow;
+CREATE UNIQUE INDEX IF NOT EXISTS "index_agent_connections_keyHash" ON "agent_connections" ("keyHash");
+
+-- G2 Doorbell policy, device-only. SDK keys and signed grants live in encrypted Android storage.
+CREATE TABLE IF NOT EXISTS "agent_remote_grants" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "issuer" TEXT NOT NULL,
+  "installId" TEXT NOT NULL,
+  "clientId" TEXT NOT NULL,
+  "clientLabel" TEXT NOT NULL,
+  "accountIds" TEXT NOT NULL,
+  "hideNotes" BOOLEAN NOT NULL,
+  "createdAt" INTEGER NOT NULL,
+  "activatedAt" INTEGER,
+  "lastUsedAt" INTEGER,
+  "revokedAt" INTEGER
+) AS AgentRemoteGrantRow;
+-- Bounded, device-only read activity. No financial data, credentials, or request/response contents.
+CREATE TABLE IF NOT EXISTS "agent_remote_activity" (
+  "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  "grantId" TEXT NOT NULL,
+  "clientLabel" TEXT NOT NULL,
+  "tool" TEXT NOT NULL,
+  "outcome" TEXT NOT NULL,
+  "createdAt" INTEGER NOT NULL
+) AS AgentRemoteActivityRow;
+CREATE INDEX IF NOT EXISTS "index_agent_remote_activity_createdAt" ON "agent_remote_activity" ("createdAt");

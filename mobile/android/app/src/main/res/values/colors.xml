@@ -1,0 +1,6 @@
+<resources>
+    <!-- Adaptive icon background (unchanged). -->
+    <color name="orbit_bg">#0B0B0B</color>
+    <!-- Launch screen and window behind Flutter: the page (Palette.black, "Orbit Ink") so start-up shows no dark flash. -->
+    <color name="orbit_page">#0C0D0F</color>
+</resources>
